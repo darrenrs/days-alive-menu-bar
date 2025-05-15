@@ -10,10 +10,25 @@ import Combine
 
 class AppTimeManager: ObservableObject {
     @Published var now: Date = Date()
+    private var timer: Timer?
+    var updateInterval: TimeInterval = 60 {
+        didSet {
+            restartTimer()
+        }
+    }
     
     init() {
-        Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in
+        restartTimer()
+    }
+    
+    private func restartTimer() {
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: updateInterval, repeats: true) { _ in
             self.now = Date()
         }
+    }
+    
+    public func updateNow() {
+        self.now = Date()
     }
 }

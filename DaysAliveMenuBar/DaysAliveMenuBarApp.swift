@@ -29,9 +29,8 @@ struct DaysAliveMenuBarApp: App {
                     }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.plain)
-                    .padding(6)
+                    .padding(5)
                 }
-                .frame(width: 280, height: 120)
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: "birthday.cake")
