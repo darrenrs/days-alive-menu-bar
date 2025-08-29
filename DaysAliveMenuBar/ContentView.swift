@@ -41,7 +41,7 @@ struct ContentView: View {
             
             DatePicker("Date of Birth", selection: Binding(
                 get: { Date(timeIntervalSince1970: dateOfBirth) },
-                set: { dateOfBirth = $0.timeIntervalSince1970 }
+                set: { dateOfBirth = floor($0.timeIntervalSince1970 / 60) * 60  }
             ), displayedComponents: [.hourAndMinute, .date])
             .datePickerStyle(.compact)
         }
